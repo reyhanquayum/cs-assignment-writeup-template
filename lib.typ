@@ -2,44 +2,47 @@
 
 #let setup-assignment(..args, body) = {
   let config = args.named()
-  
+
   let assignment_number = config.at("assignment_number", default: "P1")
-  let assignment_title = config.at("assignment_title", default: "Assignment Title")
+  let assignment_title = config.at(
+    "assignment_title",
+    default: "Assignment Title",
+  )
   let your_name = config.at("your_name", default: "John Doe")
   let your_email = config.at("your_email", default: "johndoe@mail.com")
-  
-set page(
-  paper: "us-letter",
-  margin: (top: 1in, bottom: 1in, left: 1in, right: 1in),
-  header: context {
-    if counter(page).get().first() == 1 [
-      #set text(size: 12pt)
-      #grid(
-        columns: (1fr, auto),
-        align: (left, right),
-        [#your_name \ #your_email],
-        [Assignment #assignment_number]
-      )
-      #line(length: 100%)
-    ]
-  },
-  numbering: "1"
-)
+  let course_number = config.at("course_number", default: "CS6000")
+
+  set page(
+    paper: "us-letter",
+    margin: (top: 1in, bottom: 1in, left: 1in, right: 1in),
+    header: context {
+      if counter(page).get().first() == 1 [
+        #set text(size: 12pt)
+        #grid(
+          columns: (1fr, auto),
+          align: (left, right),
+          [#your_name \ #your_email], [Assignment #assignment_number],
+        )
+        #line(length: 100%)
+      ]
+    },
+    numbering: "1",
+  )
 
   set text(
     font: "New Computer Modern",
-    size: 12pt
+    size: 12pt,
   )
 
   set par(
     justify: true,
     leading: 0.65em,
     spacing: 1em,
-    first-line-indent: 1em
+    first-line-indent: 1em,
   )
 
   set heading(
-    numbering: none
+    numbering: none,
   )
 
   show heading.where(level: 1): it => [
@@ -66,7 +69,7 @@ set page(
 
   align(center)[
     #text(size: 14pt, weight: "bold")[
-      CS6675: #assignment_title
+      #course_number: #assignment_title
     ]
   ]
 
@@ -84,7 +87,7 @@ set page(
     justify: false,
     leading: 0.65em,
     spacing: 0.65em,
-    first-line-indent: 1em
+    first-line-indent: 1em,
   )
   #content
   #v(1em)
@@ -96,7 +99,7 @@ set page(
     justify: true,
     leading: 0.65em,
     spacing: 1em,
-    first-line-indent: 1em
+    first-line-indent: 1em,
   )
   content
 }
@@ -107,7 +110,7 @@ set page(
     justify: true,
     leading: 0.65em,
     spacing: 1em,
-    first-line-indent: 1em
+    first-line-indent: 1em,
   )
   content
 }
